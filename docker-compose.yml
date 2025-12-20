@@ -1,0 +1,31 @@
+services:
+    backend:
+        build:
+            context: ./backend
+            dockerfile: DockerFile
+        container_name: activity-tracker-backend
+        ports:
+            - "8000:8000"
+        env_file:
+            - .env
+        depends_on:
+            - db
+        volumes:
+            - ./backend:/app
+        restart: unless-stopped
+
+    db:
+        image: postgres:16
+        container_name: activity-tracker-db
+        environment:
+            POSTGRES_USER: activity_user
+            POSTGRES_PASSWORD: activity_password
+            POSTGRES_DB: activity_tracker
+        ports:
+            - "5432:5432"
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        restart: unless-stopped
+
+volumes:
+    postgres_data:
